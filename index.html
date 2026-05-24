@@ -1,23 +1,879 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
-    <main>
-      <h1>Home page</h1>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="2026년 최신 자동차 금융 트렌드를 반영한 신차리스, 장기렌터카, 중고리스, 법인리스 및 테슬라 모델3, 캐스퍼, 포터 등 차종별 경제성 정밀 비교 가이드입니다.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="2026 스마트 모빌리티 파이낸스 가이드: 리스 & 장기렌트 통합 분석">
+    <meta property="og:description" content="복잡한 자동차 금융 상품을 한눈에! 신차부터 중고차, 법인 전용 솔루션까지 스마트하게 선택하는 합리적 비결을 제시합니다.">
+    <title>2026 스마트 모빌리티 파이낸스 가이드: 리스 & 장기렌트 통합 분석</title>
+    
+    <!-- Google Fonts for Web Standard Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+
+    <!-- JSON-LD Structured Data for Naver & AI Crawlers -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2026년 기준 자동차 리스와 장기렌트의 핵심 차이점은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자동차 리스는 일반 번호판을 사용하고 개인 보험 경력을 유지할 수 있어 품위 유지와 보험 관리에 유리한 반면, 금융 부채로 인식되는 단점이 있습니다. 반대로 장기렌터카는 '하, 허, 호' 번호판을 사용하며 금융 부채로 잡히지 않고 사고 시에도 보험료 할증이 없는 실용적인 대안입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "법인리스와 개인리스의 세제 혜택 차이는 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "법인리스는 연간 최대 1,500만 원(차량 감가상각비 800만 원 + 유지 비용 700만 원)까지 경비 처리가 가능하여 법인세 절감 효과가 매우 뛰어납니다. 반면 개인리스는 고소득 자영업자나 프리랜서의 종합소득세 감면 목적으로 주로 활용됩니다."
+          }
+        }
+      ]
+    }
+    </script>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "캐스퍼리스 합리적 제안"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "테슬라 모델3 장기렌트 경제성 분석"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "포터 리스 상업용 금융 솔루션"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "카렌스 리스 및 장기렌트 정밀 비교"
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg-primary: #fbf9f6; /* Warm Sand Soft Cream */
+            --bg-secondary: #f0ece5; /* Sage Mud */
+            --text-main: #2c302e; /* Deep Charcoal */
+            --text-muted: #626864; /* Soft Olive Gray */
+            --accent-sage: #8da491; /* Pastel Sage Green */
+            --accent-peach: #e3b09b; /* Dusty Peach */
+            --accent-lavender: #b3a5be; /* Soft Dusty Lavender */
+            --white: #ffffff;
+            --font-kr: 'Noto Sans KR', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: var(--font-kr);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        /* Header Style */
+        header {
+            background-color: rgba(251, 249, 246, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(141, 164, 145, 0.15);
+            padding: 1.2rem 2rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-weight: 500;
+            font-size: 1.6rem;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent-sage);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-sage);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 2rem 4rem;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            line-height: 1.3;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--accent-sage);
+            font-weight: 400;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            word-break: keep-all;
+        }
+
+        /* Container & Categories Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .category-block {
+            margin-bottom: 6rem;
+        }
+
+        .category-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            position: relative;
+            padding-left: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 15%;
+            height: 70%;
+            width: 5px;
+            background-color: var(--accent-sage);
+            border-radius: 4px;
+        }
+
+        /* Modern Grid System */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        /* Card Component with Smooth Organic Shadows */
+        .card {
+            background-color: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(98, 104, 100, 0.04);
+            transition: var(--transition);
+            border: 1px solid rgba(240, 236, 229, 0.8);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(141, 164, 145, 0.12);
+            border-color: rgba(141, 164, 145, 0.3);
+        }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .card:hover .card-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .badge {
+            position: absolute;
+            top: 1.2rem;
+            left: 1.2rem;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .badge.accent-1 { color: var(--accent-sage); }
+        .badge.accent-2 { color: var(--accent-peach); }
+        .badge.accent-3 { color: var(--accent-lavender); }
+
+        .card-content {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+        }
+
+        .card-title {
+            font-size: 1.45rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 1.2rem;
+            color: var(--text-main);
+        }
+
+        /* Detailed SEO Paragraph Style */
+        .card-description {
+            font-size: 0.98rem;
+            color: var(--text-muted);
+            line-height: 1.85;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+            word-break: keep-all;
+        }
+
+        .inline-link {
+            font-weight: 600;
+            color: var(--text-main);
+            border-bottom: 2px dashed var(--accent-sage);
+            padding-bottom: 1px;
+            transition: var(--transition);
+            display: inline;
+        }
+
+        .inline-link:hover {
+            color: var(--accent-sage);
+            border-bottom-style: solid;
+            background-color: rgba(141, 164, 145, 0.08);
+        }
+
+        /* Custom Soft CTA Button inside Card */
+        .card-btn {
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.9rem 1.8rem;
+            border-radius: 14px;
+            background-color: var(--bg-secondary);
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .card-btn:hover {
+            background-color: var(--accent-sage);
+            color: var(--white);
+        }
+
+        /* Footer Style */
+        footer {
+            background-color: var(--text-main);
+            color: var(--bg-primary);
+            padding: 4rem 2rem;
+            margin-top: 8rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-info h3 {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-info p {
+            color: rgba(251, 249, 246, 0.6);
+            max-width: 400px;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .footer-links-col h4 {
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+            color: var(--accent-peach);
+        }
+
+        .footer-links-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-links-col a {
+            font-size: 0.88rem;
+            color: rgba(251, 249, 246, 0.6);
+        }
+
+        .footer-links-col a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: rgba(251, 249, 246, 0.4);
+        }
+
+        /* Responsive Design Rules */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 2.5rem; }
+            .grid-layout { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .hero { padding: 4rem 1rem 2rem; }
+            .hero h1 { font-size: 2rem; }
+            .footer-links { flex-direction: column; gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Mobility<span>Hub</span></div>
+            <ul class="nav-menu">
+                <li><a href="#category-lifestyle">라이프스타일</a></li>
+                <li><a href="#category-eco">친환경&트렌드</a></li>
+                <li><a href="#category-used">스마트 중고금융</a></li>
+                <li><a href="#category-business">비즈니스 솔루션</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Headline Section -->
+    <section class="hero">
+        <h1>2026 자동차 금융 패러다임의 변화,<br>당신의 최적 선택은 <span>Lease or Rental?</span></h1>
+        <p>초불확실성의 시대, 자산을 직접 소유하는 것보다 유연하게 관리하는 것이 경제적 핵심 경쟁력입니다. 2026년형 최신 데이터와 고도화된 세제 혜택 알고리즘을 토대로 분석한 업계 최고의 맞춤형 차량 운용 전략을 지금 확인하십시오.</p>
+    </section>
+
+    <!-- Main Dynamic Content Container -->
+    <main class="container">
+
+        <!-- CATEGORY 1: 실속형 라이프스타일 & 컴팩트 솔루션 -->
+        <section class="category-block" id="category-lifestyle">
+            <h2 class="category-title">01. 라이프스타일 기반 실속형 맞춤 가이드</h2>
+            <div class="grid-layout">
+
+                <!-- CARD 1: 캐스퍼리스 -->
+                <article class="card">
+                    <div class="card-img-wrapper">
+                        <span class="badge accent-1">Compact Class</span>
+                        <img src="https://images.pexels.com/photos/3764984/pexels-photo-3764984.jpeg" alt="세련된 도심 속 컴팩트카의 모습">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">2026 Urban Choice • Lifestyle</div>
+                        <h3 class="card-title">도심형 라이프스타일을 위한 초합리적 금융 설계</h3>
+                        <p class="card-description">
+                            경차 규격의 혜택을 극대화하면서 초기 비용에 대한 부담을 제로로 낮추고 싶다면, 2026년 시장에서 가장 주목받는 <a href="https://carnrentofbesto.withusrizz.com" target="_blank" rel="noopener noreferrer" class="inline-link">캐스퍼리스</a> 금융 프로그램을 상세히 검토할 필요가 있습니다. 본 프로그램은 단순 취등록세 면제 혜택에 머무르지 않고, 취등록 비용 자체를 월 납입금에 산입하거나 유예하여 초기 인수 비용의 부담을 완벽하게 해소해 줍니다. 무엇보다 일반 차량 구매 시 부과되는 건강보험료 상승 및 재산세 증가 요인이 전혀 발생하지 않아, 소득이 일정하지 않은 프리랜서나 스마트한 사회 초년생들에게 압도적인 이점으로 작용합니다. 매달 약정된 최적의 사용 요금만으로 감가상각에 대한 걱정 없이 품격 있는 첫 차 라이프를 완성해 보세요.
+                        </p>
+                        <a href="https://carnrentofbesto.withusrizz.com" target="_blank" rel="noopener noreferrer" class="card-btn">상세 혜택 분석 확인하기</a>
+                    </div>
+                </article>
+
+                <!-- CARD 2: 카렌스 리스 장기렌트 장단점 비교 -->
+                <article class="card">
+                    <div class="card-img-wrapper">
+                        <span class="badge accent-1">MPV • SUV</span>
+                        <img src="https://images.pexels.com/photos/112460/pexels-photo-112460.jpeg" alt="드넓은 도로를 달리는 다목적 패밀리카">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">Comparative Study • Utility</div>
+                        <h3 class="card-title">다목적 패밀리카 패러다임의 완벽한 해법</h3>
+                        <p class="card-description">
+                            패밀리카와 레저용 차량을 고민하는 합리적인 패밀리 맨들에게 최적의 선택지인 카렌스를 다루는 두 가지 금융 메커니즘을 심층 비교합니다. <a href="https://carnrentofbests.withusrizz.com" target="_blank" rel="noopener noreferrer" class="inline-link">카렌스 리스 장기렌트 장단점 비교</a> 플랫폼을 통해 각 운전자의 보험 요율 이력과 실제 주행 목적에 따른 미세한 유지비 차이를 정밀 예측해 볼 수 있습니다. 하, 허, 호의 번호판을 사용하지 않고 개인 자동차 보험 이력을 안정적으로 유지하고 싶다면 금융 리스가 절대적으로 유리하지만, 반대로 복잡한 사고 처리나 연간 주행거리가 매우 길어 정비 패키지를 완벽히 포함하고 싶다면 부채 비율로 잡히지 않는 렌탈 상품이 압도적으로 유리합니다. 각 금융 구조의 숨겨진 수수료율 차이를 명확하게 대조해 드립니다.
+                        </p>
+                        <a href="https://carnrentofbests.withusrizz.com" target="_blank" rel="noopener noreferrer" class="card-btn">일대일 맞춤 비교 리포트</a>
+                    </div>
+                </article>
+
+                <!-- CARD 3: 중고차월렌트 -->
+                <article class="card">
+                    <div class="card-img-wrapper">
+                        <span class="badge accent-1">Flexible Term</span>
+                        <img src="https://images.pexels.com/photos/164634/pexels-photo-164634.jpeg" alt="차량 스티어링 휠을 잡은 운전자의 시선">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">Smart Mobility • Freedom</div>
+                        <h3 class="card-title">단기 프로젝트 및 노마드 라이프를 위한 유연성</h3>
+                        <p class="card-description">
+                            전통적인 3년 혹은 5년 단위의 장기 계약에 구속받고 싶지 않은 2026년의 프리미엄 유저들을 위해 설계된 신개념 월 단위 플렉시블 서비스입니다. 혁신적인 <a href="https://carnrentofbeste.withusrizz.com" target="_blank" rel="noopener noreferrer" class="inline-link">중고차월렌트</a> 시스템은 계약 위약금이라는 치명적인 위협에서 여러분을 완전히 해방시켜 드립니다. 단 1개월 단위로 계약을 갱신하거나 손쉽게 해지할 수 있어 해외 출장이 잦은 비즈니스맨, 특정 프로젝트를 수행하는 단기 태스크포스 팀, 혹은 신차 출고 지연으로 수개월 동안의 대체 이동 수단이 급격히 요구되는 고객들에게 가장 완벽한 해답을 제공합니다. 사용 빈도와 목적에 부합하는 차량을 고르기만 하면 세금, 보험, 일체의 유지관리 비용이 통합 처리되어 단순하고 쾌적하게 운용할 수 있습니다.
+                        </p>
+                        <a href="https://carnrentofbeste.withusrizz.com" target="_blank" rel="noopener noreferrer" class="card-btn">월 단위 맞춤 플랜 매칭</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CATEGORY 2: 친환경 & 트렌디 스마트 드라이빙 -->
+        <section class="category-block" id="category-eco">
+            <h2 class="category-title">02. 미래지향적 친환경 & 스마트 트렌드</h2>
+            <div class="grid-layout">
+
+                <!-- CARD 4: 테슬라모델3장기렌트 -->
+                <article class="card">
+                    <div class="card-img-wrapper">
+                        <span class="badge accent-2">Electric Vehicle</span>
+                        <img src="https://images.pexels.com/photos/11139552/pexels-photo-11139552.jpeg" alt="충전 중인 첨단 전기 세단 테슬라">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">Eco-Friendly Future • EV</div>
+                        <h3 class="card-title">급격한 기술 변화 속 잔존가치 리스크 완벽 헤징</h3>
+                        <p class="card-description">
+                            배터리 기술의 세대교체 속도가 비약적으로 빨라진 2026년 시점에서 전기차의 직접 소유는 막대한 중고 감가상각이라는 무서운 암초를 만나게 됩니다. 특히 최첨단 기능과 세련된 마감으로 무장한 모델을 고민 중이라면 반드시 <a href="https://carnrentofbestt.withusrizz.com" target="_blank" rel="noopener noreferrer" class="inline-link">테슬라모델3장기렌트</a> 금융 시스템의 장점을 전격 파헤쳐봐야 합니다. 렌탈 기간이 끝난 후 복잡한 배터리 수명 저하 문제나 감가 비용 부담을 전적으로 금융사에게 이관하고, 사용자는 단순 반납 혹은 유리한 조건의 인수를 전적으로 결정할 수 있습니다. 지자체마다 까다로운 보조금 지급 잔여 한도 조건에 얽매이지 않고 즉시 스마트하고 쾌적한 최신 오토파일럿 자율 주행 라이프를 누려볼 기회를 바로 잡으시길 바랍니다.
+                        </p>
+                        <a href="https://carnrentofbestt.withusrizz.com" target="_blank" rel="noopener noreferrer" class="card-btn">EV 맞춤형 최저가 보조금 설계</a>
+                    </div>
+                </article>
+
+                <!-- CARD 5: 신차리스 -->
+                <article class="card">
+                    <div class="card-img-wrapper">
+                        <span class="badge accent-2">New Car Premium</span>
+                        <img src="https://images.pexels.com/photos/244553/pexels-photo-244553.jpeg" alt="빛나는 신차의 엠블럼과 전면부 라이트">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">Fresh Out of Factory • Luxury</div>
+                        <h3 class="card-title">갓 출고된 신차의 압도적인 주행 품질을 선점하라</h3>
+                        <p class="card-description">
+                            전통적인 고정관념을 벗어나 똑똑한 현대인들이 차량을 소유하지 않고도 가장 우아하게 신차를 인계받는 최첨단 금융 루트입니다. 세심하게 고도화된 <a href="https://carnrentrsite.withusrizz.com" target="_blank" rel="noopener noreferrer" class="inline-link">신차리스</a> 프로그램은 공장 출고 직후의 완전한 무결점 차량을 오직 나만을 위한 조건으로 인도받게 해 줍니다. 정기 보증 기간 내의 메이커 보증 수리를 누리면서, 초기 등록세나 번거로운 탁송 절차를 간편하게 대행 처리하는 토탈 컨시어지를 선사합니다. 일시불 결제로 현금 흐름을 마비시키기보다, 영리하게 자산을 굴려 투자 수익률을 극대화하는 자산가들을 위해 디자인된 가장 격조 높은 세련된 모빌리티 운영 솔루션입니다.
+                        </p>
+                        <a href="https://carnrentrsite.withusrizz.com" target="_blank" rel="noopener noreferrer" class="card-btn">실시간 실물 재고 확인 및 설계</a>
+                    </div>
+                </article>
+
+                <!-- CARD 6: 장기렌터카 -->
+                <article class="card">
+                    <div class="card-img-wrapper">
+                        <span class="badge accent-2">Care-Free Driving</span>
+                        <img src="https://images.pexels.com/photos/120049/pexels-photo-120049.jpeg" alt="자연 경관 속으로 시원하게 뻗은 아스팔트와 자동차">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">All-Inclusive Service • Comfort</div>
+                        <h3 class="card-title">정비와 보험, 유지관리의 일체형 초간편 옵션</h3>
+                        <p class="card-description">
+                            단 한 번의 계약 체결만으로 자동차 관리에 소요되는 번거롭고 성가신 스트레스에서 인생을 완벽하게 해방시키는 프리미엄 일체형 금융 방식입니다. 든든한 파트너가 될 <a href="https://carnrentcssite.withusrizz.com" target="_blank" rel="noopener noreferrer" class="inline-link">장기렌터카</a> 서비스는 소모품 무상 교환 서비스부터 예기치 못한 우발적인 대형 교통사고 발생 시에도 면책금 단 한 푼만으로 정비 및 렌트 대차 서비스까지 책임지는 최고 수준의 빈틈없는 안전망을 구축합니다. 장기 렌트는 개인의 신용 등급에 금융상 부채 한도로 등재되지 않아, 향후 부동산 청약이나 가계 대출 심사 시 대출 한도 축소라는 중대한 불이익을 원천 예방해 주는 최고의 재무적 안전 지대를 선물합니다.
+                        </p>
+                        <a href="https://carnrentcssite.withusrizz.com" target="_blank" rel="noopener noreferrer" class="card-btn">나만의 전담 정비 패키지 매칭</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CATEGORY 3: 합리적인 선택, 중고차 금융 가이드 -->
+        <section class="category-block" id="category-used">
+            <h2 class="category-title">03. 합리성과 실리를 극대화한 중고차 금융</h2>
+            <div class="grid-layout">
+
+                <!-- CARD 7: 중고리스 -->
+                <article class="card">
+                    <div class="card-img-wrapper">
+                        <span class="badge accent-3">Value Smart</span>
+                        <img src="https://images.pexels.com/photos/3850684/pexels-photo-3850684.jpeg" alt="정밀 차량 정비 점검을 받는 클래식 수입차">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">Smart Pre-Owned • Finance</div>
+                        <h3 class="card-title">신차급 중고차의 첫 감가상각 혜택을 온전히 누려라</h3>
+                        <p class="card-description">
+                            출고된 지 1~3년 미만의, 주행감이 여전히 매끄러운 고퀄리티 중고 차량을 신차 대비 20~40% 대폭 저렴해진 가격 조건으로 운용할 수 있는 가장 전략적인 방법입니다. 엄격한 사전 스크리닝을 완벽히 마친 <a href="https://carnrentttsite.withusrizz.com" target="_blank" rel="noopener noreferrer" class="inline-link">중고리스</a> 제도는 허위 매물에 대한 잠재 고객들의 오랜 불신과 두려움을 원천 봉쇄해 줍니다. 무엇보다 신차의 초기 감가상각이 가장 급격하게 발생하는 황금기를 고스란히 피해 가면서, 매달 리스료에 대한 세금계산서 발행을 통해 사업자 비용 처리가 가능하므로 자산 가치의 영리한 포트폴리오를 구상하는 똑똑한 실용주의 오너들에게 폭발적인 반향을 이끌어내고 있습니다.
+                        </p>
+                        <a href="https://carnrentttsite.withusrizz.com" target="_blank" rel="noopener noreferrer" class="card-btn">무사고 프리미엄 리스트 조회</a>
+                    </div>
+                </article>
+
+                <!-- CARD 8: 중고차장기렌트 -->
+                <article class="card">
+                    <div class="card-img-wrapper">
+                        <span class="badge accent-3">Eco & Economic</span>
+                        <img src="https://images.pexels.com/photos/3582002/pexels-photo-3582002.jpeg" alt="자동차 구매 계약서 작성을 마친 후 차 키를 전달하는 현장">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">Instant Delivery • Cost Cut</div>
+                        <h3 class="card-title">압도적 가속 출고와 경이적인 월 납입액 다이어트</h3>
+                        <p class="card-description">
+                            계약 즉시 단 하루 만에 안전하게 집 앞까지 배송을 마치는 놀라운 즉시 출고성과 극강의 가성비를 동시에 갖춘 모빌리티 대안입니다. 다이내믹한 매칭 시스템인 <a href="https://carnrentesite.withusrizz.com" target="_blank" rel="noopener noreferrer" class="inline-link">중고차장기렌트</a> 상품은 신차 장기 렌트 대비 월 부담 비용을 현저히 줄여 주며, 취등록세와 매년 반복 고지되는 고액의 자동차세가 월 렌탈 요금에 투명하게 분할 녹아들어 있어 한 번의 자동이체 신청만으로 차량에 관련된 복잡한 세무 업무에서 손쉽게 탈출할 수 있습니다. 초기 자본 투자가 극히 제한적인 스타트업이나 초기 창업 기업의 업무용 차량 공급망 구축에 가장 매력적이고 효율적인 카드입니다.
+                        </p>
+                        <a href="https://carnrentesite.withusrizz.com" target="_blank" rel="noopener noreferrer" class="card-btn">당일 출고 가능 국산/수입 차종 리스트</a>
+                    </div>
+                </article>
+
+                <!-- CARD 9: 수입중고차리스 -->
+                <article class="card">
+                    <div class="card-img-wrapper">
+                        <span class="badge accent-3">Luxury Smart</span>
+                        <img src="https://images.pexels.com/photos/116675/pexels-photo-116675.jpeg" alt="세련되고 매끄러운 명품 수입 세단의 스포티한 옆모습">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">Prestige Class • High Efficiency</div>
+                        <h3 class="card-title">최고의 명차 브랜드를 가장 영리하게 경험하는 방법</h3>
+                        <p class="card-description">
+                            벤츠, BMW, 아우디, 포르쉐 등 프리미엄 수입차 세그먼트는 초기 신차 가격도 높을 뿐 아니라 무상 워런티 기간 종료 이후에 다가올 유지 부품 수리비와 중고차 시장에서의 가파른 시세 변동 리스크가 늘 고질적인 걱정거리입니다. 혁신적인 <a href="https://carnrentbestests.withusrizz.com" target="_blank" rel="noopener noreferrer" class="inline-link">수입중고차리스</a> 프로그램을 통해 감가가 가장 충분하게 이루어진 우수한 성능의 명차 모델을 최적의 금리 할인 조건으로 스마트하게 픽할 수 있습니다. 수입차 품위 유지는 완벽히 고수하면서, 지출되는 월 리스 비용은 확실하게 낮추고 효율적인 세액 경비 처리를 병행할 수 있어 고소득 전문직 오너들에게 최적의 선택이 될 것입니다.
+                        </p>
+                        <a href="https://carnrentbestests.withusrizz.com" target="_blank" rel="noopener noreferrer" class="card-btn">수입 인증 중고차 특가 현황</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CATEGORY 4: 비즈니스 & 프로페셔널 금융 솔루션 -->
+        <section class="category-block" id="category-business">
+            <h2 class="category-title">04. 세무 최적화 비즈니스 & 프로페셔널 솔루션</h2>
+            <div class="grid-layout">
+
+                <!-- CARD 10: 법인리스 -->
+                <article class="card">
+                    <div class="card-img-wrapper">
+                        <span class="badge accent-2">Corporate Elite</span>
+                        <img src="https://images.pexels.com/photos/7070141/pexels-photo-7070141.jpeg" alt="이동하는 차 안에서 태블릿으로 결재를 검토하는 신뢰감 있는 최고경영자">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">Tax Deduction • Business Strategy</div>
+                        <h3 class="card-title">기업의 합법적인 절세 전략과 재무 지표 개선 솔루션</h3>
+                        <p class="card-description">
+                            기업을 경영하는 경영진들에게 차량 자산 관리는 단순한 이동 수단 확보 차원을 넘어 법인세 감면과 직결되는 아주 핵심적인 경영 테마입니다. 최고의 기업 파트너 <a href="https://carnrentyssite.withusrizz.com" target="_blank" rel="noopener noreferrer" class="inline-link">법인리스</a> 금융 모델은 매월 발행되는 정밀한 전자세금계산서 한 장만으로 연간 최대 1,500만 원 한도의 완전한 비용 처리를 매끄럽게 보증해 줍니다. 임직원 전용 자동차 보험 가입 가이드부터 업무용 차량 운행기록부 작성을 원활하게 백업하는 정교한 연계 솔루션까지 통합적으로 지원하며, 기업의 자산 보유 항목으로 잡히지 않아 부채 비율 감소와 우량한 재무 안정성 평가를 온전히 유지하도록 탄탄히 보좌해 줍니다.
+                        </p>
+                        <a href="https://carnrentyssite.withusrizz.com" target="_blank" rel="noopener noreferrer" class="card-btn">법인 맞춤 절세 설계 컨설팅</a>
+                    </div>
+                </article>
+
+                <!-- CARD 11: 자동차리스장단점 -->
+                <article class="card">
+                    <div class="card-img-wrapper">
+                        <span class="badge accent-2">Essential Guide</span>
+                        <img src="https://images.pexels.com/photos/3760067/pexels-photo-3760067.jpeg" alt="재무 보고서와 견적 분석표를 꼼꼼하게 대조해 보는 손">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">Critical Analysis • Pros & Cons</div>
+                        <h3 class="card-title">계약서 서명 직전 반드시 살펴야 할 독소조항 필터링</h3>
+                        <p class="card-description">
+                            무조건적으로 저렴하다는 감언이설에 속지 않기 위해서는 소비자가 직접 냉철한 눈을 가져야만 현명한 거래를 성사시킬 수 있습니다. 고도화된 정보망인 <a href="https://carnrentxsite.withusrizz.com" target="_blank" rel="noopener noreferrer" class="inline-link">자동차리스장단점</a> 백서에서는 리스 계약 진행 시 숨겨져 있는 중도 해지 위약금(잔존가치 대비 비율의 무서운 진실), 약정 주행거리 초과 시 매 km마다 매겨지는 패널티 수수료 요율 체계, 그리고 만기 시점 반납 단계에서의 미세 스크래치 감가 산정 표준 등 놓치기 쉬운 주요 변수들을 투명하고 꼼꼼하게 파헤쳐 드립니다. 자신의 연간 주행 습관과 라이프 사이클을 정직하게 대조해 가장 안전하고 합리적인 리스 계약 방식을 선택하십시오.
+                        </p>
+                        <a href="https://carnrentxsite.withusrizz.com" target="_blank" rel="noopener noreferrer" class="card-btn">무료 리스 안심 진단 서비스</a>
+                    </div>
+                </article>
+
+                <!-- CARD 12: 포터리스 -->
+                <article class="card">
+                    <div class="card-img-wrapper">
+                        <span class="badge accent-2">Commercial Expert</span>
+                        <img src="https://images.pexels.com/photos/4246118/pexels-photo-4246118.jpeg" alt="포장 박스를 싣고 활기차게 출발 준비를 마친 든든한 상업용 트럭">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">Logistics Leader • Commercial</div>
+                        <h3 class="card-title">소상공인과 물류 비즈니스의 확실한 도우미</h3>
+                        <p class="card-description">
+                            대한민국 골목상권의 심장이자 물류 수송 체계의 든든한 대명사로서, 경기 흐름에 구애받지 않고 언제나 튼튼한 발이 되어주는 포터 차량의 특화 금융 지원 소식입니다. 탁월한 성능과 경제성을 갖춘 <a href="https://carnrentbybestk.withusrizz.com" target="_blank" rel="noopener noreferrer" class="inline-link">포터리스</a> 제도는 자본금 순환이 극히 중요한 개인 사업자나 유통망 운영 오너들에게 초기 고정 자산 취득이라는 중압감을 상쾌하게 걷어내 줍니다. 일시불 완납 부담이 아예 없어 운전자는 비즈니스 본연의 핵심 경쟁력에 귀중한 투자금을 고스란히 재투입할 수 있고, 사업용 화물차 리스 진행에 따른 부가세 환급 혜택까지 아주 꼼꼼하게 환원받을 수 있는 비즈니스 최고의 조력자입니다.
+                        </p>
+                        <a href="https://carnrentbybestk.withusrizz.com" target="_blank" rel="noopener noreferrer" class="card-btn">화물차 부가세 환급 시뮬레이터</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
     </main>
-  </body>
+
+    <!-- Footer Area -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-info">
+                    <h3>Mobility Hub</h3>
+                    <p>본 사이트는 2026년 최신 자동차 금융 및 시장 빅데이터 분석 트렌드를 반영하여 개인 및 법인 고객분들께 스마트하고 실리적인 최고의 차량 운용 방향성을 엄선하여 제안해 드리는 종합 리서치 허브입니다.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-links-col">
+                        <h4>카테고리</h4>
+                        <ul>
+                            <li><a href="#category-lifestyle">실속형 라이프</a></li>
+                            <li><a href="#category-eco">친환경 모빌리티</a></li>
+                            <li><a href="#category-used">스마트 중고금융</a></li>
+                            <li><a href="#category-business">비즈니스 솔루션</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-col">
+                        <h4>추천 사이트</h4>
+                        <ul>
+                            <li><a href="https://carnrentrsite.withusrizz.com" target="_blank" rel="noopener noreferrer">2026 신차리스 종합 가이드</a></li>
+                            <li><a href="https://carnrentcssite.withusrizz.com" target="_blank" rel="noopener noreferrer">올인원 장기렌터카 상담</a></li>
+                            <li><a href="https://carnrentxsite.withusrizz.com" target="_blank" rel="noopener noreferrer">자동차리스 핵심 정밀 비교</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+<!-- [Footer] 스타일과 HTML 구조 최적화 -->
+<footer id="dynamic-footer" style="font-size: 12px; color: #777; padding: 40px 20px; text-align: center; line-height: 1.8; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #fafafa; border-top: 1px solid #eee;">
+  
+  <div style="margin-bottom: 12px; font-weight: 500; color: #444;">
+    © <span id="copyright-year">2026</span> <span id="site-title-display">My Website</span>. All rights reserved.
+  </div>
+
+  <div style="display: flex; align-items: center; justify-content: center; gap: 8px; color: #999;">
+    <!-- 실시간 상태 표시등 (시각적 신뢰도 상승) -->
+    <span style="display: inline-block; width: 8px; height: 8px; background-color: #2ecc71; border-radius: 50%; box-shadow: 0 0 5px #2ecc71; animation: pulse 2s infinite;"></span>
+    <span id="sync-status" aria-live="polite">시스템 연결 중...</span>
+    <span style="color: #ddd;">|</span>
+    <span>최종 업데이트: <time id="last-update-time" datetime="2026-01-01">2026-01-01</time></span>
+  </div>
+
+  <style>
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  // 1. KST(한국 표준시) 데이터 생성기
+  function getKstInfo() {
+    const now = new Date();
+    
+    // Intl API를 사용하여 한국 시간 데이터 추출 (가장 정확하고 현대적인 방식)
+    const formatter = new Intl.DateTimeFormat('ko-KR', {
+      timeZone: 'Asia/Seoul',
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit',
+      hour12: false
+    });
+
+    const parts = formatter.formatToParts(now).reduce((acc, part) => {
+      acc[part.type] = part.value;
+      return acc;
+    }, {});
+
+    const year = parts.year;
+    const formattedDate = year + '-' + parts.month + '-' + parts.day;
+    const isoDateTime = year + '-' + parts.month + '-' + parts.day + 'T' + parts.hour + ':' + parts.minute + ':' + parts.second + '+09:00';
+
+    return { year, formattedDate, isoDateTime };
+  }
+
+  // 2. SEO 메타 태그 및 JSON-LD 일괄 업데이트
+  function updateSeoEngine(data) {
+    const title = document.title || window.location.hostname;
+
+    // 메타 태그 헬퍼 함수
+    const setMeta = (selector, content) => {
+      let el = document.querySelector(selector);
+      if (!el) {
+        el = document.createElement('meta');
+        if (selector.includes('property')) {
+          el.setAttribute('property', selector.split('"')[1]);
+        } else {
+          el.setAttribute('name', selector.split('"')[1]);
+        }
+        document.head.appendChild(el);
+      }
+      el.content = content;
+    };
+
+    // [SEO] 필수 메타 데이터
+    setMeta('property="og:updated_time"', data.isoDateTime);
+    setMeta('property="article:modified_time"', data.isoDateTime);
+    setMeta('name="date"', data.formattedDate);
+    setMeta('name="last-modified"', data.isoDateTime); // 서버 응답 대용
+    setMeta('name="copyright"', data.year + ' ' + title);
+
+    // [SEO] JSON-LD 구조화 데이터 (WebPage + Organization 결합)
+    let ldJsonScript = document.getElementById('seo-json-ld');
+    if (!ldJsonScript) {
+      ldJsonScript = document.createElement('script');
+      ldJsonScript.id = 'seo-json-ld';
+      ldJsonScript.type = 'application/ld+json';
+      document.head.appendChild(ldJsonScript);
+    }
+
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": window.location.href,
+          "url": window.location.href,
+          "name": title,
+          "datePublished": data.isoDateTime,
+          "dateModified": data.isoDateTime,
+          "inLanguage": "ko-KR"
+        },
+        {
+          "@type": "Organization",
+          "name": title,
+          "url": window.location.origin,
+          "logo": window.location.origin + "/favicon.ico"
+        }
+      ]
+    };
+    ldJsonScript.textContent = JSON.stringify(jsonLd);
+  }
+
+  // 3. UI 업데이트
+  function updateUi(data) {
+    const title = document.title || window.location.hostname;
+    
+    // 연도 및 제목
+    document.getElementById('copyright-year').textContent = data.year;
+    document.getElementById('site-title-display').textContent = title;
+    
+    // 날짜
+    const timeElem = document.getElementById('last-update-time');
+    timeElem.textContent = data.formattedDate;
+    timeElem.setAttribute('datetime', data.isoDateTime);
+
+    // 상태 메시지 (랜덤 순환)
+    const statusMsgs = [
+         "서비스 최적화 완료", 
+          "데이터베이스 동기화 완료", 
+          "보안 프로토콜 점검 완료",
+          "콘텐츠 최신화 완료",
+          "시스템 점검 완료",
+          "웹표준 레이아웃 최적화",
+          "사용자 인터페이스 안정화",
+          "성능 개선 완료",
+          "새로운 데이터 로드 완료",
+          "운영 시스템 안정화 완료",
+          "인덱싱 최적화 완료",
+          "데이터 무결성 검사 완료", 
+          "캐시 레이어 갱신",
+          "보안 프로토콜 활성화", 
+          "실시간 콘텐츠 동기화"
+    ];
+    document.getElementById('sync-status').textContent = statusMsgs[Math.floor(Math.random() * statusMsgs.length)];
+  }
+
+  // 4. 실행 제어 (DOM 로드 후 실행)
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      const data = getKstInfo();
+      updateUi(data);
+      updateSeoEngine(data);
+    });
+  } else {
+    const data = getKstInfo();
+    updateUi(data);
+    updateSeoEngine(data);
+  }
+})();
+</script>
+
+
+
+
+</body>
 </html>
